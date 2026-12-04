@@ -84,14 +84,40 @@ Primary: **SDG Target 8.8**. Secondary: **Target 8.7** (forced labour). Project-
 | Technical feasibility & frontend mockup | 15% | `docs/architecture.md`; live mockup link above |
 | UN SDG alignment | 10% | README s6; deck slide 12 |
 
-## 8. Competition compliance statement
+## 8. Repository structure (Round 1)
+
+```
+RMG-Compliance-Audit-Reconciliation-Copilot/
+├── README.md
+├── client/           # Deploy this folder (static HTML/CSS/JS, Tailwind via CDN, no build step)
+│   ├── index.html
+│   ├── dashboard.html
+│   └── assets/{css,js,img}
+├── server/README.md  # Placeholder only — no code before 11 Dec 2026
+├── docs/             # architecture, market-research, references, lean-canvas, api-spec, ai-tool-disclosure, pitch-deck.pdf
+└── LICENSE
+```
+
+## 9. Deployment (client/ is deploy-ready)
+
+No build step. Deploy the `client/` folder directly:
+
+- **Vercel / Netlify:** set publish directory to `client`
+- **GitHub Pages:** set source to `client/` on `main` (or copy `client/` to `docs/` if required)
+- **Local preview:** `npx serve client` or `python3 -m http.server --directory client 8000`
+
+## 10. AI tool disclosure
+
+Frontend mockup code was generated with assistance from **Gemini 3.8 Flash** and **opencode models**. See [`docs/ai-tool-disclosure.md`](docs/ai-tool-disclosure.md). No backend, database or AI runtime code is included in Round 1.
+
+## 11. Competition compliance statement
 
 This repository was created on or after 25 November 2026 and contains **only documentation and the static frontend mockup**. It contains **no backend, database or AI code**; those are not added before 11 December 2026, 12:00 PM, as required by the rules. All figures, names and records shown in the mockup are **synthetic**.
 
-## 9. Disclaimer
+## 12. Disclaimer
 
 This is a decision-support tool. Findings are risk indicators, not legal determinations. Rule parameters are configurable and must be reviewed by qualified labour-law counsel before production use. Source numbers like [R12] refer to [`docs/references.md`](docs/references.md).
 
-## 10. License
+## 13. License
 
 MIT, see [`LICENSE`](LICENSE).

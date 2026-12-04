@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="color-scheme" content="light dark"/>
+<title>Dashboard — RMG Compliance Copilot</title>
+<script>
+(function(){
+  try{
+    var s=localStorage.getItem('theme');
+    var t=s==='dark'||s==='light'?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    document.documentElement.setAttribute('data-theme', t);
+  }catch(e){ document.documentElement.setAttribute('data-theme','light'); }
+})();
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="assets/css/styles.css"/>
+<style>h1,h2{font-family:"Fraunces",serif}</style>
+</head>
+<body>
+<div style="display:flex;min-height:100vh">
+  <!-- Sidebar -->
+  <aside class="sidebar no-print">
+    <div style="padding:16px 14px;border-bottom:1px solid var(--border)">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:30px;height:30px;border-radius:8px;background:var(--text-primary);color:var(--surface);display:grid;place-items:center;font-weight:800" class="mono">R/</div>
+        <div>
+          <div style="font-weight:800;font-size:13px;letter-spacing:-0.02em">RMG Copilot</div>
+          <div class="mono" style="font-size:10px;color:var(--text-secondary);letter-spacing:0.06em;text-transform:uppercase">Round 1 Mockup</div>
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <label class="kpi-label" style="display:block;margin-bottom:6px">Factory profile</label>
+        <div style="border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:var(--bg-secondary);display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-weight:700;font-size:12px">Dhaka Apparels Ltd.</div>
+            <div class="mono" style="font-size:11px;color:var(--text-secondary)">Unit 2 — Gazipur · 420 workers</div>
+          </div>
+          <i class="fa-solid fa-chevron-down" style="font-size:11px;color:var(--text-secondary)"></i>
+        </div>
+      </div>
+    </div>
+    <nav style="padding:10px">
+      <div class="kpi-label" style="padding:8px 8px 6px">Navigation</div>
+      <a href="#" data-view="dashboard" class="nav-link"><i class="fa-solid fa-table-columns" style="width:16px"></i> Dashboard</a>
+      <a href="#" data-view="uploads" class="nav-link"><i class="fa-solid fa-arrow-up-from-bracket" style="width:16px"></i> Uploads</a>
+      <a href="#" data-view="reconciliation" class="nav-link"><i class="fa-solid fa-scale-balanced" style="width:16px"></i> Reconciliation</a>
+      <a href="#" data-view="remediation" class="nav-link"><i class="fa-solid fa-file-pdf" style="width:16px"></i> Remediation</a>
+    </nav>
+    <div style="padding:12px">
+      <div class="card" style="padding:12px;background:var(--text-primary);color:var(--surface);border-color:var(--text-primary)">
+        <div style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;font-weight:800;opacity:0.8">SDG Target 8.8</div>
+        <div style="font-size:12px;line-height:1.4;margin-top:6px">Protect labour rights and promote safe and secure working environments.</div>
+        <div class="mono" style="font-size:11px;opacity:0.6;margin-top:6px">Primary SDG alignment — visible on every view</div>
+      </div>
+      <div style="margin-top:10px;font-size:11px;color:var(--text-secondary)" class="mono">Rule pack v2026.11.25 · Synthetic data</div>
+      <a href="index.html" style="margin-top:10px;display:flex;align-items:center;gap:8px;font-size:12px;text-decoration:none;color:var(--text-secondary)"><i class="fa-solid fa-arrow-left"></i> Back to landing</a>
+    </div>
+  </aside>
+
+  <div class="main" style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <!-- Top bar -->
+    <header style="height:56px;border-bottom:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;position:sticky;top:0;z-index:10">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <div class="mono" style="font-size:11px;color:var(--text-secondary)"><i class="fa-regular fa-calendar"></i> <span id="topDate">—</span> · Next audit: 18 Dec 2026</div>
+        <span class="badge" style="gap:6px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block"></span> Nov 2026 · 420 workers</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button id="themeToggle" class="btn btn-icon" aria-label="Toggle theme"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
+        <div style="display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:999px;padding:4px 10px;background:var(--surface)">
+          <span class="kpi-label" style="font-size:10px">Audit Readiness</span>
+          <span id="scoreBand" class="badge badge-med">At risk</span>
+        </div>
+        <button class="btn btn-primary btn-sm" data-print><i class="fa-solid fa-download"></i> Download PDF</button>
+      </div>
+    </header>
+    <!-- thin progress at top of content -->
+    <div id="topProgress" style="height:2px;background:var(--accent);width:0%;transition:width 400ms ease-in-out"></div>
+
+    <div style="padding:18px;max-width:1280px;width:100%;margin:0 auto;flex:1">
+      <!-- DASHBOARD -->
+      <section data-view-panel="dashboard" class="view-panel">
+        <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap">
+          <div>
+            <h1 style="font-size:26px;margin:0">Dashboard</h1>
+            <div style="color:var(--text-secondary);font-size:13px;margin-top:4px">Overview of audit readiness. All figures are synthetic.</div>
+          </div>
+          <span class="badge">Bangladesh Labour Act — Act No. 43 of 2026</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:300px 1fr;gap:14px;margin-top:16px">
+          <div class="card" style="padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center">
+            <div class="kpi-label">Audit Readiness Score</div>
+            <div id="scoreRing" class="ring" style="--size:110px;margin-top:10px" data-ring="61">
+              <svg viewBox="0 0 110 110"><circle class="ring-track" cx="55" cy="55" r="42"/><circle id="scoreRingFill" class="ring-fill" cx="55" cy="55" r="42" stroke="var(--accent)"/></svg>
+              <div class="ring-label"><div id="scoreVal" style="font-size:22px;font-weight:800">61.4%</div><div class="mono" style="font-size:10px;color:var(--text-secondary)">0 — 100</div></div>
+            </div>
+            <div style="font-weight:700;margin-top:10px">Needs Attention</div>
+            <div style="font-size:12px;color:var(--text-secondary)">Capped at 74 if any Critical is open. Band: At risk (60–74).</div>
+            <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;justify-content:center">
+              <span class="badge badge-high">5 High</span><span class="badge badge-med">5 Medium</span><span class="badge badge-low">2 Low</span>
+            </div>
+            <button class="btn btn-primary btn-sm" style="margin-top:12px;width:100%" data-print>Download Remediation PDF</button>
+            <div class="mono" style="font-size:11px;color:var(--text-secondary);margin-top:8px">Weights: 30/30/20/15/5 · Gate 74</div>
+          </div>
+
+          <div class="card" style="padding:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div style="font-weight:700">Breakdown by area</div>
+              <span class="mono" style="font-size:11px;color:var(--text-secondary)">Thin 4px tracks</span>
+            </div>
+            <div id="breakdown" style="margin-top:12px"></div>
+            <div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+              <div style="border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center"><div class="kpi-label">Est. unpaid OT</div><div style="font-weight:800;margin-top:4px">Tk 184,600</div><div class="mono" style="font-size:11px;color:var(--text-secondary)">Nov 2026</div></div>
+              <div style="border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center"><div class="kpi-label">Certificates</div><div style="font-weight:800;margin-top:4px">1 expired · 1 expiring</div><div class="mono" style="font-size:11px;color:var(--text-secondary)">GOTS · WRAP</div></div>
+              <div style="border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center"><div class="kpi-label">Data integrity</div><div style="font-weight:800;margin-top:4px">94%</div><div class="mono" style="font-size:11px;color:var(--text-secondary)">12 minor</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">
+          <div class="card" style="padding:16px">
+            <div style="font-weight:700">Certificate status</div>
+            <div id="certGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"></div>
+          </div>
+          <div class="card" style="padding:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700">Top 3 risks</div><a href="#" data-view="reconciliation" style="font-size:12px;color:var(--accent);text-decoration:none">View all 12 →</a></div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+              <div style="border:1px solid var(--border);border-radius:8px;padding:12px;display:flex;gap:10px"><span class="badge badge-high">High</span><div><div style="font-weight:700;font-size:13px">Overtime exceeds legal limit</div><div style="font-size:12px;color:var(--text-secondary)">DAL-1045 · 72 hrs/week · Sec. 102 proviso</div></div></div>
+              <div style="border:1px solid var(--border);border-radius:8px;padding:12px;display:flex;gap:10px"><span class="badge badge-high">High</span><div><div style="font-weight:700;font-size:13px">Unpaid overtime</div><div style="font-size:12px;color:var(--text-secondary)">DAL-1023 · 16 hrs gap · Sec. 108</div></div></div>
+              <div style="border:1px solid var(--border);border-radius:8px;padding:12px;display:flex;gap:10px"><span class="badge badge-high">High</span><div><div style="font-weight:700;font-size:13px">Certificate expired</div><div style="font-size:12px;color:var(--text-secondary)">GOTS · expired 2026-11-10</div></div></div>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <a href="#" data-view="uploads" class="btn btn-sm" style="flex:1;text-decoration:none;justify-content:center">Go to Uploads</a>
+              <a href="#" data-view="remediation" class="btn btn-primary btn-sm" style="flex:1;text-decoration:none;justify-content:center">Remediation plan</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- UPLOADS -->
+      <section data-view-panel="uploads" class="view-panel" style="display:none">
+        <h1 style="font-size:26px;margin:0">Uploads & extraction</h1>
+        <div style="color:var(--text-secondary);font-size:13px;margin-top:4px">Upload attendance, payroll and scanned certificates. Extraction is simulated locally — no files leave the browser.</div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
+          <div class="dropzone attendance" id="dz-att">
+            <i class="fa-regular fa-file-lines" style="font-size:18px;color:var(--text-secondary)"></i>
+            <div style="font-weight:700;font-size:13px;margin-top:8px">Attendance CSV</div>
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:4px">worker_id, date, in_time, out_time</div>
+            <div style="margin-top:10px;border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:var(--bg-secondary);display:flex;justify-content:space-between;align-items:center">
+              <span class="mono" style="font-size:11px">attendance_nov2026.csv · 1,680 rows</span><span class="badge badge-success">Ready</span>
+            </div>
+            <div class="mono" style="font-size:11px;color:var(--text-tertiary);margin-top:8px">Drag & drop or click to browse</div>
+          </div>
+          <div class="dropzone payroll" id="dz-pay">
+            <i class="fa-solid fa-table" style="font-size:18px;color:var(--text-secondary)"></i>
+            <div style="font-weight:700;font-size:13px;margin-top:8px">Payroll CSV</div>
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:4px">worker_id, month, grade, basic, ot_hours_paid</div>
+            <div style="margin-top:10px;border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:var(--bg-secondary);display:flex;justify-content:space-between;align-items:center">
+              <span class="mono" style="font-size:11px">payroll_nov2026.csv · 420 rows</span><span class="badge badge-success">Ready</span>
+            </div>
+            <div class="mono" style="font-size:11px;color:var(--text-tertiary);margin-top:8px">Grade mapped to Tk 17,000 floor</div>
+          </div>
+          <div class="dropzone certs" id="dz-cert">
+            <i class="fa-regular fa-file-pdf" style="font-size:18px;color:var(--text-secondary)"></i>
+            <div style="font-weight:700;font-size:13px;margin-top:8px">Certificates (PDF / Image)</div>
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:4px">BSCI, WRAP, SMETA, GOTS — Bangla / English</div>
+            <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px">
+              <div style="border:1px solid var(--border);border-radius:8px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center"><span class="mono" style="font-size:11px">BSCI_BD-2024-8841.pdf</span><span class="badge">2.1 MB</span></div>
+              <div style="border:1px solid var(--border);border-radius:8px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center"><span class="mono" style="font-size:11px">WRAP_11207_GZ.pdf</span><span class="badge">1.4 MB</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="extractedCard" class="card" style="margin-top:14px;overflow:hidden;display:none">
+          <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:700">Extracted data</div>
+            <span class="badge"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block"></span> OCR confidence · human-in-the-loop &lt;85%</span>
+          </div>
+          <div class="table-wrap" style="border:none;border-radius:0">
+            <table>
+              <thead><tr><th>Worker ID</th><th>Name</th><th>Attendance</th><th>Payroll OT</th><th>Certificate</th><th>Valid until</th><th>OCR</th></tr></thead>
+              <tbody id="extractedBody"></tbody>
+            </table>
+          </div>
+          <div style="padding:10px 14px;background:var(--bg-secondary);border-top:1px solid var(--border);font-size:11px;color:var(--text-secondary)" class="mono">Low-confidence fields would route to review queue before affecting the score.</div>
+        </div>
+      </section>
+
+      <!-- RECONCILIATION -->
+      <section data-view-panel="reconciliation" class="view-panel" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap">
+          <div>
+            <h1 style="font-size:26px;margin:0">Reconciliation</h1>
+            <div style="color:var(--text-secondary);font-size:13px;margin-top:4px">Row-level red flags. Each flag cites the rule, legal basis and evidence.</div>
+          </div>
+          <div class="segmented" role="tablist">
+            <button data-filter="All" class="active">All</button>
+            <button data-filter="High">High</button>
+            <button data-filter="Medium">Medium</button>
+            <button data-filter="Low">Low</button>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px">
+          <div class="card summary-card high" style="padding:12px"><div class="kpi-label">High severity</div><div style="font-family:Fraunces,serif;font-size:28px;font-weight:700">5</div><div style="font-size:11px;color:var(--text-secondary)">Cap score at 74 if open</div></div>
+          <div class="card summary-card med" style="padding:12px"><div class="kpi-label">Medium</div><div style="font-family:Fraunces,serif;font-size:28px;font-weight:700">5</div><div style="font-size:11px;color:var(--text-secondary)">Renewals, scope gaps</div></div>
+          <div class="card summary-card low" style="padding:12px"><div class="kpi-label">Low</div><div style="font-family:Fraunces,serif;font-size:28px;font-weight:700">2</div><div style="font-size:11px;color:var(--text-secondary)">Heuristic / data quality</div></div>
+          <div class="card summary-card total" style="padding:12px"><div class="kpi-label">Total flags</div><div style="font-family:Fraunces,serif;font-size:28px;font-weight:700">12</div><div class="mono" style="font-size:11px;color:var(--text-secondary)" id="flagsCount">12 flags</div></div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:14px">
+          <table>
+            <thead><tr><th>Worker</th><th>Issue</th><th>Legal reference</th><th>Severity</th><th>Area</th><th>Status</th></tr></thead>
+            <tbody id="flagsBody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:8px;font-size:11px;color:var(--text-secondary)" class="mono">FL flags map to ILO indicators — risk indicators, not legal findings.</div>
+      </section>
+
+      <!-- REMEDIATION -->
+      <section data-view-panel="remediation" class="view-panel" style="display:none">
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap">
+          <div>
+            <h1 style="font-size:26px;margin:0">Remediation report</h1>
+            <div style="color:var(--text-secondary);font-size:13px;margin-top:4px">Preview of the downloadable PDF. Print-ready.</div>
+          </div>
+          <button class="btn" style="border-color:var(--border-strong)" data-print><i class="fa-solid fa-download"></i> Download as PDF</button>
+        </div>
+
+        <div class="doc-preview" style="margin-top:14px;padding:0;overflow:hidden">
+          <div style="padding:16px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div>
+              <div class="mono" style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-secondary)">Remediation PDF — Preview</div>
+              <div style="font-weight:800;font-size:16px;margin-top:4px">Dhaka Apparels Ltd. — Unit 2 · Nov 2026</div>
+              <div class="mono" style="font-size:11px;color:var(--text-secondary)">Rule pack v2026.11.25 · Generated 5 Dec 2026 · Score 61.4 — At risk</div>
+            </div>
+            <div style="text-align:right">
+              <div class="kpi-label">Audit date</div><div style="font-weight:700">18 Dec 2026</div>
+              <div class="mono" style="font-size:11px;color:var(--text-secondary)">13 days remaining</div>
+            </div>
+          </div>
+
+          <div style="padding:18px">
+            <div style="padding:12px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px">
+              <div style="font-weight:700">Executive summary</div>
+              <div id="remSum" style="font-size:13px;color:var(--text-secondary);margin-top:6px"></div>
+              <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+                <span class="badge badge-high">5 high-severity</span>
+                <span class="badge">Tk 184,600 exposure</span>
+                <span class="badge">2 certificates to renew</span>
+              </div>
+            </div>
+
+            <div style="font-weight:700;margin-top:18px;margin-bottom:10px">Corrective action plan</div>
+            <div id="remList" class="vtimeline"></div>
+
+            <div style="margin-top:16px;border:1px solid var(--border);border-radius:8px;padding:12px">
+              <div style="font-weight:700">Certificate renewal calendar</div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;font-size:12px">
+                <div style="border:1px solid var(--sev-high-border);background:var(--sev-high-bg);border-radius:8px;padding:10px"><div style="font-weight:700;color:var(--sev-high-text)">GOTS — Expired</div><div class="mono" style="color:var(--text-secondary)">Expired 10 Nov · Submit by 8 Dec</div></div>
+                <div style="border:1px solid var(--sev-med-border);background:var(--sev-med-bg);border-radius:8px;padding:10px"><div style="font-weight:700;color:var(--sev-med-text)">WRAP — Expiring</div><div class="mono" style="color:var(--text-secondary)">Expires 22 Dec · Submit by 12 Dec</div></div>
+                <div style="border:1px solid var(--border);background:var(--success-bg);border-radius:8px;padding:10px"><div style="font-weight:700;color:var(--success-text)">BSCI — Valid</div><div class="mono" style="color:var(--text-secondary)">Until 14 Mar 2027</div></div>
+              </div>
+            </div>
+            <div style="margin-top:12px;font-size:11px;color:var(--text-secondary)" class="mono">Methodology: findings are risk indicators, not legal determinations. Thresholds must be reviewed by counsel.</div>
+          </div>
+        </div>
+      </section>
+
+      <div style="margin-top:18px;font-size:11px;color:var(--text-secondary);text-align:center" class="mono">Synthetic demo data only · No worker names, NIDs or photos stored · SDGs: 8.8 primary, 8.7 secondary</div>
+    </div>
+
+    <!-- Sticky upload bar -->
+    <div id="uploadBar" style="position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--border);padding:12px 18px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap">
+      <div>
+        <div style="font-weight:700;font-size:13px">Run reconciliation</div>
+        <div id="uploadStatus" style="font-size:12px;color:var(--text-secondary)">Ready to process 8 workers and 4 certificates (synthetic).</div>
+        <div class="progress" style="margin-top:6px;width:260px;max-width:100%"><div id="uploadProgressBar" style="width:0%"></div></div>
+      </div>
+      <button id="simulateUpload" class="btn btn-primary">Upload & reconcile</button>
+    </div>
+  </div>
+</div>
+
+<!-- Drawer -->
+<div id="drawer" style="position:fixed;inset:0;z-index:40;display:none">
+  <div id="drawerBackdrop" style="position:absolute;inset:0;background:rgba(0,0,0,0.32)"></div>
+  <div style="position:absolute;right:0;top:0;bottom:0;width:380px;max-width:92vw;background:var(--surface);border-left:1px solid var(--border);padding:18px;overflow:auto">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:700">Worker detail</div>
+      <button id="drawerClose" class="btn btn-icon" style="width:32px;height:32px"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="drawerBody" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<script src="assets/js/mock-data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

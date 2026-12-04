@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="color-scheme" content="light dark"/>
+<title>RMG Compliance & Audit Reconciliation Copilot — Never fail an audit again.</title>
+<script>
+// FART prevention — must run before CSS
+(function(){
+  try{
+    var s=localStorage.getItem('theme');
+    var t=s==='dark'||s==='light'?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    document.documentElement.setAttribute('data-theme', t);
+  }catch(e){ document.documentElement.setAttribute('data-theme','light'); }
+})();
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="assets/css/styles.css"/>
+<style>h1{font-family:"Fraunces",serif}</style>
+</head>
+<body>
+<div style="height:3px;background:var(--accent)"></div>
+
+<header style="border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:20">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:30px;height:30px;border-radius:8px;background:var(--text-primary);color:var(--surface);display:grid;place-items:center;font-weight:800;font-size:13px" class="mono">R/</div>
+      <div>
+        <div style="font-weight:700;letter-spacing:-0.02em;font-size:13px">RMG Compliance Copilot</div>
+        <div style="font-size:11px;color:var(--text-secondary);letter-spacing:0.06em;text-transform:uppercase">Track 2.5 · Industry & Enterprise Automation</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <button id="themeToggle" class="btn btn-icon" aria-label="Toggle theme" title="Toggle theme"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
+      <span class="badge no-print" style="gap:6px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block"></span> Round 1 — Static mockup</span>
+      <a href="dashboard.html" class="btn btn-primary">Launch Demo Dashboard <i class="fa-solid fa-arrow-right" style="font-size:11px"></i></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- SDG banner -->
+  <div style="background:var(--text-primary);color:var(--surface)">
+    <div class="container" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:10px 24px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="background:var(--surface);color:var(--text-primary);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;font-weight:800;padding:4px 8px;border-radius:999px">SDG Target 8.8</span>
+        <span style="font-size:13px;opacity:0.9">Protect labour rights and promote safe and secure working environments for all workers.</span>
+      </div>
+      <span class="mono" style="font-size:11px;opacity:0.6">Visible on every view</span>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section style="position:relative;overflow:hidden">
+    <div class="hero-dotgrid"></div>
+    <div class="container" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:32px;align-items:center;padding:56px 24px 32px;position:relative">
+      <div class="fade-up">
+        <div class="badge" style="margin-bottom:14px">Bangladesh Labour Act 2006 · Act No. 43 of 2026 · Wage Tk 17,000</div>
+        <h1 style="font-size:64px;line-height:0.95;margin:0;letter-spacing:-0.03em">Never fail<br/>an audit again.</h1>
+        <p style="margin:16px 0 0;color:var(--text-secondary);font-size:18px;max-width:560px;line-height:1.6">Compliance teams reconcile attendance, payroll and scanned certificates by hand for weeks before every buyer audit. One missed overtime rate or expired certificate risks the order.</p>
+        <p style="margin:10px 0 0;color:var(--text-primary);font-size:15px;max-width:560px">Upload CSVs and certificates. The engine reconciles them against the 2026 amendments and buyer codes, then returns a live <strong>Audit Readiness Score</strong>, row-level red flags and a remediation PDF — before the auditor arrives.</p>
+        <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
+          <a href="dashboard.html#uploads" class="btn btn-primary" style="height:42px;padding:0 20px;text-decoration:none">Launch Demo Dashboard</a>
+          <a href="#how" class="btn" style="height:42px;padding:0 18px;text-decoration:none">How it works</a>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap">
+          <span class="badge mono" style="font-size:11px">CSV + PDF</span>
+          <span class="badge mono" style="font-size:11px">Deterministic rules</span>
+          <span class="badge mono" style="font-size:11px">Human-in-the-loop OCR</span>
+        </div>
+        <div style="margin-top:12px;font-size:12px;color:var(--text-secondary)">No backend in Round 1. All data is synthetic and runs in the browser.</div>
+      </div>
+
+      <!-- Live mini-dashboard card — scaled, subtle tilt -->
+      <div class="card fade-up stagger-2" style="padding:0;overflow:hidden;transform:rotate(0.4deg)">
+        <div style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)">
+          <div style="font-weight:700;font-size:13px">Dhaka Apparels Ltd. — Unit 2</div>
+          <span class="badge badge-med">61.4% · At risk</span>
+        </div>
+        <div style="padding:16px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <!-- 2x2 circular rings -->
+            <div class="card" style="padding:14px;display:flex;flex-direction:column;align-items:center;text-align:center">
+              <div class="ring" data-ring="49" data-color="#9B2C2C">
+                <svg viewBox="0 0 88 88"><circle class="ring-track" cx="44" cy="44" r="34"/><circle class="ring-fill" cx="44" cy="44" r="34" stroke="#C2412D"/></svg>
+                <div class="ring-label"><div style="font-weight:800;font-size:16px">49%</div><div class="kpi-label" style="font-size:9px">Hours</div></div>
+              </div>
+              <div style="font-weight:600;font-size:12px;margin-top:6px">Working Hours</div>
+              <div class="mono" style="font-size:11px;color:var(--text-secondary)">30% weight</div>
+            </div>
+            <div class="card" style="padding:14px;display:flex;flex-direction:column;align-items:center;text-align:center">
+              <div class="ring" data-ring="61" data-color="#92400E">
+                <svg viewBox="0 0 88 88"><circle class="ring-track" cx="44" cy="44" r="34"/><circle class="ring-fill" cx="44" cy="44" r="34" stroke="#D97706"/></svg>
+                <div class="ring-label"><div style="font-weight:800;font-size:16px">61%</div><div class="kpi-label" style="font-size:9px">Wage</div></div>
+              </div>
+              <div style="font-weight:600;font-size:12px;margin-top:6px">Wage Compliance</div>
+              <div class="mono" style="font-size:11px;color:var(--text-secondary)">30% weight</div>
+            </div>
+            <div class="card" style="padding:14px;display:flex;flex-direction:column;align-items:center;text-align:center">
+              <div class="ring" data-ring="63" data-color="#92400E">
+                <svg viewBox="0 0 88 88"><circle class="ring-track" cx="44" cy="44" r="34"/><circle class="ring-fill" cx="44" cy="44" r="34" stroke="#D97706"/></svg>
+                <div class="ring-label"><div style="font-weight:800;font-size:16px">63%</div><div class="kpi-label" style="font-size:9px">Certs</div></div>
+              </div>
+              <div style="font-weight:600;font-size:12px;margin-top:6px">Safety Certificates</div>
+              <div class="mono" style="font-size:11px;color:var(--text-secondary)">20% weight</div>
+            </div>
+            <div class="card" style="padding:14px;display:flex;flex-direction:column;align-items:center;text-align:center">
+              <div class="ring" data-ring="75" data-color="#0F4C3A">
+                <svg viewBox="0 0 88 88"><circle class="ring-track" cx="44" cy="44" r="34"/><circle class="ring-fill" cx="44" cy="44" r="34" stroke="#0F4C3A"/></svg>
+                <div class="ring-label"><div style="font-weight:800;font-size:16px">75%</div><div class="kpi-label" style="font-size:9px">Buyer</div></div>
+              </div>
+              <div style="font-weight:600;font-size:12px;margin-top:6px">Buyer Codes</div>
+              <div class="mono" style="font-size:11px;color:var(--text-secondary)">15% weight</div>
+            </div>
+          </div>
+          <!-- Horizontal scrollable chips -->
+          <div style="margin-top:14px">
+            <div class="kpi-label" style="margin-bottom:8px">Top red flags — scroll</div>
+            <div class="chips">
+              <span class="chip"><span class="badge badge-high" style="height:18px">High</span> DAL-1045 · 72 hrs/week</span>
+              <span class="chip"><span class="badge badge-high" style="height:18px">High</span> DAL-1023 · 16 hrs unpaid</span>
+              <span class="chip"><span class="badge badge-high" style="height:18px">High</span> GOTS expired 25d ago</span>
+              <span class="chip"><span class="badge badge-med" style="height:18px">Med</span> WRAP expiring 17d</span>
+              <span class="chip"><span class="badge badge-med" style="height:18px">Med</span> SMETA scope gap</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <a href="dashboard.html" class="btn btn-primary btn-sm" style="flex:1;text-decoration:none;justify-content:center">Open dashboard</a>
+            <a href="dashboard.html#remediation" class="btn btn-sm" style="flex:1;text-decoration:none;justify-content:center">Remediation PDF</a>
+          </div>
+        </div>
+        <div style="padding:10px 16px;background:var(--bg-secondary);border-top:1px solid var(--border);font-size:11px;color:var(--text-secondary)" class="mono">Synthetic demo · 420 workers · Nov 2026 · Rule pack v2026.11.25</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works — horizontal numbered timeline -->
+  <section id="how" class="container" style="padding:24px 24px 28px">
+    <div style="height:1px;background:var(--border);margin-bottom:28px"></div>
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap">
+      <h2 style="font-size:28px;margin:0">How it works</h2>
+      <span class="mono" style="font-size:12px;color:var(--text-secondary)">AI reads. Rules decide. Humans confirm.</span>
+    </div>
+    <div class="timeline" style="margin-top:22px">
+      <div class="timeline-step fade-up">
+        <div class="timeline-num">01</div>
+        <div style="margin-top:10px;display:flex;align-items:center;gap:8px"><i class="fa-solid fa-arrow-up-from-bracket" style="color:var(--accent)"></i><span style="font-weight:700;font-size:13px">Upload</span></div>
+        <div style="color:var(--text-secondary);font-size:13px;margin-top:4px">Attendance & payroll CSVs plus scanned PDFs. Schema validation on upload.</div>
+        <div class="mono" style="font-size:11px;color:var(--text-tertiary);margin-top:6px">CSV · PDF · Bangla/English</div>
+      </div>
+      <div class="timeline-step fade-up stagger-1">
+        <div class="timeline-num">02</div>
+        <div style="margin-top:10px;display:flex;align-items:center;gap:8px"><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--accent)"></i><span style="font-weight:700;font-size:13px">Reconcile</span></div>
+        <div style="color:var(--text-secondary);font-size:13px;margin-top:4px">OCR extracts fields with confidence. Engine reconciles per worker.</div>
+        <div class="mono" style="font-size:11px;color:var(--text-tertiary);margin-top:6px">Gemini Vision → Tesseract</div>
+      </div>
+      <div class="timeline-step fade-up stagger-2">
+        <div class="timeline-num">03</div>
+        <div style="margin-top:10px;display:flex;align-items:center;gap:8px"><i class="fa-solid fa-triangle-exclamation" style="color:var(--accent)"></i><span style="font-weight:700;font-size:13px">Score & flag</span></div>
+        <div style="color:var(--text-secondary);font-size:13px;margin-top:4px">0–100 score with weights. Each flag cites rule and evidence.</div>
+        <div class="mono" style="font-size:11px;color:var(--text-tertiary);margin-top:6px">30/30/20/15/5 · Gate at 74</div>
+      </div>
+      <div class="timeline-step fade-up stagger-3">
+        <div class="timeline-num" style="background:var(--accent);color:#fff;border-color:var(--accent)">04</div>
+        <div style="margin-top:10px;display:flex;align-items:center;gap:8px"><i class="fa-solid fa-file-pdf" style="color:var(--accent)"></i><span style="font-weight:700;font-size:13px">Remediate</span></div>
+        <div style="color:var(--text-secondary);font-size:13px;margin-top:4px">Cover, summary, action plan with owners and deadlines.</div>
+        <div class="mono" style="font-size:11px;color:var(--text-tertiary);margin-top:6px">Print-ready · audit log</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust + compliance -->
+  <section class="container" style="padding:10px 24px 28px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div class="card" style="padding:16px;display:flex;gap:12px">
+        <i class="fa-solid fa-scale-balanced" style="margin-top:3px;color:var(--accent)"></i>
+        <div>
+          <div style="font-weight:700">Built for the 2026 amendments</div>
+          <div style="font-size:13px;color:var(--text-secondary);margin-top:4px">Rules reference BLA 2006 as amended by Act No. 43 of 2026, the Tk 17,000 wage floor and 208-hour divisor. Thresholds are configuration, not code.</div>
+        </div>
+      </div>
+      <div class="card" style="padding:16px;display:flex;gap:12px">
+        <i class="fa-solid fa-lock" style="margin-top:3px;color:var(--accent)"></i>
+        <div>
+          <div style="font-weight:700">Privacy and audit integrity</div>
+          <div style="font-size:13px;color:var(--text-secondary);margin-top:4px">Pseudonymised IDs, tenant isolation, encrypted storage and an immutable log. Flags are risk indicators, not legal verdicts.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" style="padding:0 24px 32px">
+    <div class="card" style="padding:16px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap">
+      <div>
+        <div style="font-weight:700">Ready to explore the mockup?</div>
+        <div style="font-size:13px;color:var(--text-secondary)">All interactions are simulated. No data leaves the browser.</div>
+      </div>
+      <a href="dashboard.html" class="btn btn-primary" style="text-decoration:none">Launch Demo Dashboard</a>
+    </div>
+  </section>
+</main>
+
+<footer style="border-top:1px solid var(--border);background:var(--surface)">
+  <div class="container" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--text-secondary);padding:16px 24px">
+    <div>Track 2.5 Industry & Enterprise Automation · <strong style="color:var(--text-primary)">RMG Compliance & Audit Reconciliation Copilot</strong> · Aethermind 2026</div>
+    <div class="mono">Round 1 frontend mockup only — no backend before 11 Dec 2026. SDG 8.8.</div>
+  </div>
+</footer>
+
+<script src="assets/js/mock-data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+// init rings + theme toggle + scroll parallax tilt
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.ring').forEach(function(el){
+    var pct=parseInt(el.getAttribute('data-ring'),10)||0;
+    var circ=2*Math.PI*34; var off=circ*(1-pct/100);
+    var fill=el.querySelector('.ring-fill');
+    if(fill){ fill.style.strokeDasharray=circ; fill.style.strokeDashoffset=circ; 
+      requestAnimationFrame(function(){ fill.style.strokeDashoffset=off; });
+      // color from spec
+      var c=el.getAttribute('data-color'); if(c) fill.setAttribute('stroke', c);
+      // dark mode override — use accent for good contrast handled via CSS var if needed
+    }
+  });
+});
+// parallax tilt on scroll for mini-dashboard
+window.addEventListener('scroll', function(){
+  var card=document.querySelector('.card[style*="rotate(0.4deg)"]');
+  if(!card || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var y=window.scrollY; card.style.transform='rotate('+(0.4 - y*0.002)+'deg) translateY('+(y*0.02)+'px)';
+}, {passive:true});
+</script>
+</body>
+</html>
