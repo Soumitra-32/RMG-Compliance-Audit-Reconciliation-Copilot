@@ -1,0 +1,5 @@
+# Static HTML/CSS/JS mockup (Tailwind, fonts and icons load from CDNs).
+# There is no package.json and no build step: Netlify publishes the client/ folder as-is.
+[build]
+  publish = "client"
+  command = ""
